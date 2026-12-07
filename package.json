@@ -1,6 +1,6 @@
 {
   "name": "ottplay-roku",
-  "version": "0.2.0-beta.2",
+  "version": "0.2.0",
   "rokuBuild": 3,
   "private": true,
   "description": "OTTPlay native BrightScript and SceneGraph client for Roku",
