@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   scan:
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/security-scan.yml@ce02fff623060ca402df0bef0e1f7dbc179b91ac # main
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/security-scan.yml@0925b05a27a6fe894c1301c6a8f5da7e911cafce # main
     permissions:
       contents: read
       actions: read
