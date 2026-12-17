@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@rokucommunity/brs": "0.47.6",
-    "brighterscript": "0.73.8",
+    "brighterscript": "0.73.10",
     "decode-uri-component": "file:scripts/compat/decode-uri-component"
   },
   "overrides": {
