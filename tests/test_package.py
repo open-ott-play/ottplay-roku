@@ -78,6 +78,15 @@ class PackageTests(unittest.TestCase):
         for name in ("../manifest", "/manifest", "tests/test.brs", "node_modules/a.brs", "source/.secret.brs", "README.md", "source/app.bs"):
             self.assertFalse(package.allowed_path(name), name)
 
+    def test_only_an_undeclared_change_makes_release_source_dirty(self):
+        owned = package.owned_version_paths()
+        self.assertIn("package.json", owned)
+        self.assertIn("app/manifest", owned)
+        overlay = " M package.json\n M app/manifest\n?? dist/ottplay-roku-sideload.zip\n"
+        self.assertEqual(package.unowned_changes(" M package.json\n M app/manifest\n", owned), [])
+        self.assertEqual(package.unowned_changes(overlay, owned), ["dist/ottplay-roku-sideload.zip"])
+        self.assertEqual(package.unowned_changes(" M package.json\n?? source/new.brs\n", owned), ["source/new.brs"])
+
     def test_explicit_monotonic_build_number_must_match_manifest(self):
         package.validate(self.app, "0.1.0-beta.1", 1)
         for build in (0, 2, True, "1"):

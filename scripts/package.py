@@ -151,9 +151,36 @@ def source_commit():
     return value if result.returncode == 0 and re.fullmatch(r"[0-9a-f]{40}", value) else None
 
 
+def owned_version_paths():
+    """Version inputs the frozen release plan rewrites in the build overlay."""
+    policy_path = ROOT / ".release-policy.json"
+    if not policy_path.is_file():
+        return set()
+    policy = json.loads(policy_path.read_text(encoding="utf-8"))
+    return {
+        item["path"]
+        for item in policy["versioning"]["files"]
+        if isinstance(item, dict) and isinstance(item.get("path"), str)
+    }
+
+
+def unowned_changes(status_output, owned):
+    """Report the changed paths a release plan did not declare."""
+    changed = []
+    for line in status_output.splitlines():
+        if not line.strip():
+            continue
+        name = line[3:].split(" -> ")[-1].strip().strip('"')
+        if name not in owned:
+            changed.append(name)
+    return changed
+
+
 def source_dirty():
     result = subprocess.run(["git", "status", "--porcelain", "--untracked-files=normal"], cwd=ROOT, capture_output=True, text=True, check=False)
-    return result.returncode != 0 or bool(result.stdout.strip())
+    if result.returncode != 0:
+        return True
+    return bool(unowned_changes(result.stdout, owned_version_paths()))
 
 
 def build(out=ROOT / "dist", verify=False):

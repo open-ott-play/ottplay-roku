@@ -1,0 +1,85 @@
+{
+  "repository": "open-ott-play/ottplay-roku",
+  "mode": "release",
+  "default_branch": "main",
+  "visibility": "public",
+  "version_file": "package.json",
+  "artifact_pattern": "release-assets*",
+  "validation_workflows": [
+    "ci.yml",
+    "codeql.yml",
+    "toolkit-drift.yml"
+  ],
+  "local_checks": [
+    "npm ci --ignore-scripts --no-audit --no-fund",
+    "npm audit --audit-level=moderate",
+    "npm run verify"
+  ],
+  "notes": [
+    "The sideload ZIP is unsigned BrightScript and SceneGraph for developer installation; it is not a signed .pkg, not a Roku Beta app, and physical playback has not been validated by the pipeline.",
+    "Device validation, Roku's package signing and Developer Dashboard publication stay explicit operator steps. A green release is not a Roku-hosted beta channel.",
+    "The Roku manifest carries the released major/minor line and the allocated native build number, so the store-facing identity is always three integers and the channel identity lives in the tag, the frozen plan and the release manifest.",
+    "The sideload ZIP, SHA256SUMS and release.json keep their names and contents: identity is mapped onto fields the app already shipped."
+  ],
+  "versioning": {
+    "schema": 1,
+    "promotion": "promote-bytes",
+    "files": [
+      {
+        "path": "package.json",
+        "format": "json",
+        "field": "version",
+        "value": "package"
+      },
+      {
+        "path": "package.json",
+        "format": "json",
+        "field": "rokuBuild",
+        "value": "build"
+      },
+      {
+        "path": "package-lock.json",
+        "format": "npm-lock",
+        "package": "ottplay-roku",
+        "value": "package"
+      },
+      {
+        "path": "app/manifest",
+        "format": "properties",
+        "field": "major_version",
+        "value": "major"
+      },
+      {
+        "path": "app/manifest",
+        "format": "properties",
+        "field": "minor_version",
+        "value": "minor"
+      },
+      {
+        "path": "app/manifest",
+        "format": "properties",
+        "field": "build_version",
+        "value": "build"
+      }
+    ],
+    "build_number_floor": 4,
+    "artifacts": [
+      {
+        "path": "release.json",
+        "format": "json",
+        "field": "version",
+        "value": "package"
+      }
+    ],
+    "required_build_receipts": [
+      "release-inputs-package.json"
+    ],
+    "toolkit_revision": "e05fbe4776cd87e2ee95904a5f64e8c4f339b5c1"
+  },
+  "single_entry_ci": true,
+  "release_notes": "CHANGELOG.md",
+  "release_concurrency": {
+    "queue": "single"
+  },
+  "toolkit_revision": "e05fbe4776cd87e2ee95904a5f64e8c4f339b5c1"
+}
