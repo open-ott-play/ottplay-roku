@@ -1,7 +1,8 @@
 {
   "schema": 1,
   "source": "venus-os-ci-toolkit/scripts/install_release.py",
-  "revision": "f105a4296bdbe0c74af0df95473ef638f48b25d6",
+  "revision": "e05fbe4776cd87e2ee95904a5f64e8c4f339b5c1",
+  "channel": "stable",
   "files": {
     ".github/gh/LICENSE": "6da4adc42392c8485e40b4251c7e332fc3352df1947c9ffade71dd60b14a7a4f",
     ".github/gh/release.json": "27a84cf0ffca99b7631c0584ea2cba87a88f37f58f6078a928337578110997e9",
@@ -22,7 +23,7 @@
     ".github/release-tests/test_consumer_versioning.py": "6370a20ccf5ab2b6d047abff98b82a399bedca5c53cfce2cdfd62791789a5858",
     ".github/release-tests/test_github_missing_status.py": "bd645d7233ce307c7c1c485a3da636f222c2b5f52f523ad211e79f7e7d4c8a65",
     ".github/release-tests/test_prepare_version.py": "82b259a4f0396324f978debc9d4b94afc602040c927beb201198d07690df15b6",
-    ".github/release-tests/test_release_client_consumer.py": "585c8f46b4d92f9f931d8af65815069a8f225de43405325cac24915e60751666",
+    ".github/release-tests/test_release_client_consumer.py": "ea1f3f0470fc85508b63a2bd7c94807d189b21249714a4b944b04a237418c2d3",
     ".github/release-tests/test_release_control.py": "918995e197c75b35c4b00bcc181545c120b05bb99e71bfb27effa530c840253a",
     ".github/release-tests/test_release_create.py": "bededfff5f194985f27080066ee8e409dfd12a499b3945dd073ecede4f8e671f",
     ".github/release-tests/test_release_distribution.py": "191091ca4258a1b8d5f8cf91df25676139a2ae44dd2a2d9d178a36d5688af8ac",
@@ -60,7 +61,7 @@
     "scripts/install_release_gh.py": "8844e97812827a9fe1d10903670ef8af718a32961e3d95cd194e5845f3b37ea0",
     "scripts/merge_oci_archives.py": "a1bf4e56f5ff7a9e7b4cc27901201e92d716dadd3b1bf080e7a8b857b3f73b40",
     "scripts/prepare_version.py": "177e97ffab1f95218c82650d5ec74ff7ca795e7fa7933835e461e22c4f00d035",
-    "scripts/release.py": "8468e09d07eb9e77e1c67b77d10dda1b34f40e3508cc282e6b1f8328ecbb23a9",
+    "scripts/release.py": "ed8d1b97b88a9504ac21187ab08075b1f8487ba19234cae5470786cdfe67ae87",
     "scripts/release_container_labels.py": "c89b3f12b69e72d527e2ad5aeecc384ec1b9c51e3135aeabda3dc31f5c4bcfa6",
     "scripts/release_control.py": "cc778ea657e0786307222c426775df086c78066dc2bca5eceb220c9216ba9d33",
     "scripts/release_distribution.py": "8fff2ed6e5a74b451c8dec2369c4de092e4ad2bbb0185f6c7af4a320658c4a0a",
