@@ -5,6 +5,31 @@ requiring a Roku device. It does **not** include a signed `.pkg`, a Roku Beta ac
 or a claim of hardware validation. GitHub's prerelease label and Roku's Beta
 app program are separate things.
 
+## Cutting a release
+
+Releases are cut by the estate's release pipeline, not by pushing a tag.
+`.github/workflows/release-pipeline.yml` is generated from `.release-policy.json`
+and takes a `channel` input:
+
+1. `beta` builds a candidate prerelease `vX.Y.Z-beta.N`.
+2. `rc` builds a candidate prerelease `vX.Y.Z-rc.N` from the same source.
+3. `stable` promotes one checked `vX.Y.Z-rc.N` to `vX.Y.Z`, copying its verified
+   bytes without rebuilding.
+
+The candidate identity is frozen in a plan artifact before anything is built, and
+the plan rewrites only the declared version fields: `package.json`'s `version`
+and `rokuBuild`, and `app/manifest`'s `major_version`, `minor_version` and
+`build_version`. `rokuBuild` is the allocated build number for the candidate, so
+it is never edited by hand and never repeats. `scripts/release.py prepare-version
+--pr` opens the next-base pull request when a release needs one; the operational
+runbook is `docs/release-workflow.md`.
+
+A tag is never the dispatch. A pre-existing tag with no release behind it — such
+as the historical `v0.2.0-rc.1` and `v0.2.0` — is left as history: the allocator
+reads the tags that already exist, so it allocates the next free channel sequence
+and refuses a stable base whose `vX.Y.Z` tag is already taken. The remedy there is
+a new base version through a pull request, never a rewrite of the tag.
+
 ## Host-side release checks
 
 Use the repository's pinned dependencies:
@@ -24,7 +49,7 @@ signing secrets. Publish these three files together:
 - `dist/release.json`: package identity and build provenance.
 
 A release must correspond to a reviewed source revision and pass the required
-CI checks. Keep the source revision and package identity visible in release
+CI checks; the pipeline runs the full quality gate before it stages anything. Keep the source revision and package identity visible in release
 metadata. The public download site must link to the actual release artifacts;
 it must not imply that ZIP availability also means a Roku Beta app exists.
 
