@@ -65,9 +65,8 @@
     "build_number_floor": 4,
     "artifacts": [
       {
-        "path": "ottplay-roku-sideload.zip",
-        "format": "zip-json",
-        "member": "release.json",
+        "path": "release.json",
+        "format": "json",
         "field": "version",
         "value": "package"
       }

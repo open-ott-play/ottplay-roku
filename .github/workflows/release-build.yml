@@ -55,8 +55,11 @@ jobs:
       - name: Verify and stage the versioned release assets
         env:
           RELEASE_ASSET_TARGET: package
-          RELEASE_ASSET_PATTERN_0: dist/*
-        run: python3 scripts/stage_release_assets.py --target "$RELEASE_ASSET_TARGET" --pattern "$RELEASE_ASSET_PATTERN_0"
+          RELEASE_ASSET_PATTERN_0: dist/ottplay-roku-sideload.zip
+          RELEASE_ASSET_PATTERN_1: dist/release.json
+        run: |
+          python3 scripts/stage_release_assets.py --target "$RELEASE_ASSET_TARGET" \
+            --pattern "$RELEASE_ASSET_PATTERN_0" --pattern "$RELEASE_ASSET_PATTERN_1"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-assets-run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
