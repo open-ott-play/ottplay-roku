@@ -4,6 +4,20 @@ All notable changes to the OTTPlay Roku client are recorded here. This file is t
 release body: the release pipeline publishes the section for the released base
 version, so a version's section must be written before its first candidate.
 
+## [0.2.3] - Unreleased
+
+### Changed
+
+- No commit has merged since `v0.2.2` was published.
+
+### Upgrade
+
+TODO(release-owner)
+
+### Security
+
+TODO(release-owner)
+
 ## [0.2.2] - 2026-12-20
 
 ### Changed
