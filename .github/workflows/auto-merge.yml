@@ -38,6 +38,6 @@ jobs:
       reviewed-single-pass: true
       allow-dependabot-actions-review: true
       allow-owned-bot-actions-review: true
-      required-status-checks: "BrightScript and package / Node 22.23.4,scan / CodeQL Analysis,BrightScript and package / Node 24.22.1"
+      required-status-checks: "CI gate"
     secrets:
       BOT_PAT: ${{ secrets.BOT_PAT }}
