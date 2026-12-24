@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "venus-os-ci-toolkit/scripts/install_release.py",
-  "revision": "909a3f8a0d3100af95171835ea9c3a45df2c4d86",
+  "revision": "7bfbe9d92582b138fe3c7d27c2b199cb3dfc97cf",
   "channel": "stable",
   "files": {
     ".githooks/commit-msg": "be8170622f15f3fac8f63f93bfb11ba07e69e7499dd8e55dcff05aec9c0828c7",
@@ -36,6 +36,7 @@
     ".github/release-tests/test_release_push_scope.py": "573090324568c31ccd9a78a88d43f8371fc0870c41bfd83937df026565da3f90",
     ".github/release-tests/test_release_state.py": "8154aeba9b74f5684364d999c2aedfa5caf33b73257d08ad6b387863b07f4a25",
     ".github/release-tests/test_release_validation.py": "3132eff82ee123aaabec3f4f8302fbad2888273969b475a596a53d4fea5e0417",
+    ".github/release-tests/test_required_gate_cancellation.py": "3958528103d86801998c35d0bfa9f7b61b30ff8eeaeca41e215b8f6fa9713aed",
     ".github/release-tests/test_runner_preflight.py": "81f795d9bd3dcb7f594f5872e9c13382db6ac66e4ac7ff81088741b60b67822f",
     ".github/release-tests/test_version_fixture.py": "031eb02e3b43b85f61e3487282e20ad10023120bc15a2253ceeb67af37872ac8",
     ".github/release-tests/test_version_plan.py": "b35bf1a106712d6f2effb166be057a4ee0fd04eeb4b0f7afa32281a03e096823",
@@ -49,7 +50,7 @@
     ".github/workflows/release-pipeline.yml": "f1a81e136003718d3ffb4c36a1f46c0c8184a04774d5c8da28c3f5ef566ee4fa",
     ".github/workflows/toolkit-drift.yml": "61cf33974b49e4890583695393371ab90285fa5073e45d8dd4bf12688336f8d9",
     ".gitignore": "81623db4ebde290abc80eca494926c96d6c1aa50aee4478f72d37365a1531d49",
-    ".sonarcloud.properties": "b3ebff02564420adf83bf4e1818855cd45a8c8e97df5d2537679279a5c293aa4",
+    ".sonarcloud.properties": "b519ae60a3d7fec3e3a820b7695bda6000c5c9a6703234b2368b3d21c32a2a38",
     "RELEASING.md": "8a855a724f7b885505891b3a7149555ae199c7a48374b307957c6627252f28ad",
     "docs/VERSIONING.md": "11ba18bd713c9a12b0ca0ca207cef873968b15fd56059688c1f10cab066559f8",
     "docs/release-distribution.md": "0c4c86589e3646def699b8c4b055f0496fa55efa6a8be345f514da575feb4f54",
