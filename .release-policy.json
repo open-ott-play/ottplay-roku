@@ -74,12 +74,12 @@
     "required_build_receipts": [
       "release-inputs-package.json"
     ],
-    "toolkit_revision": "20b6abe639e90b78e11b74ec0676a366b55e607f"
+    "toolkit_revision": "ff76c0537a8641b63b1c9e4c59c6d363db2263a4"
   },
   "single_entry_ci": true,
   "release_notes": "CHANGELOG.md",
   "release_concurrency": {
     "queue": "single"
   },
-  "toolkit_revision": "20b6abe639e90b78e11b74ec0676a366b55e607f"
+  "toolkit_revision": "ff76c0537a8641b63b1c9e4c59c6d363db2263a4"
 }
